@@ -1,7 +1,6 @@
 package routes
 
 import (
-	"os"
 	c "training/controllers"
 
 	"github.com/gofiber/fiber/v2"
@@ -13,14 +12,12 @@ func IndexRoute(app *fiber.App) {
 	api := app.Group("/api")
 	{
 
-		username := os.Getenv("BASIC_AUTH_USER")
-		password := os.Getenv("BASIC_AUTH_PASS")
-
 		middleware := basicAuth(map[string]string{
-			username: password,
+			"username": "password",
 		})
+		_ = middleware
 
-		health := api.Group("health", middleware)
+		health := api.Group("/health")
 		{
 			health.Get("/", c.HealthEndpoint)
 		}
