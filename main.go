@@ -1,27 +1,29 @@
 package main
 
 import (
-	"fmt"
 	"log"
 	"os"
 
+	"training/configs/environments"
 	r "training/routes"
 
 	"github.com/gofiber/fiber/v2"
-	"github.com/joho/godotenv"
+	"github.com/gofiber/fiber/v2/middleware/logger"
 )
+
+func init() {
+	// NOTE: Load environment variables
+	if err := environments.LoadEnv(); err != nil {
+		log.Fatal("Error loading .env file", err)
+	}
+}
 
 func main() {
 	app := fiber.New()
-
-	if err := godotenv.Load(); err != nil {
-		fmt.Println("Error loading .env file", err)
-		return
-	}
-
-	fmt.Println(os.Getenv("PORT"))
-
+	app.Use(logger.New())
 	r.IndexRoute(app)
 
-	log.Fatal(app.Listen("0.0.0.0:3001"))
+	host := os.Getenv("HOST")
+	port := os.Getenv("PORT")
+	log.Fatal(app.Listen(host + ":" + port))
 }
