@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"training/configs/environments"
+	ttime "training/configs/time"
 	r "training/routes"
 
 	"github.com/gofiber/fiber/v2"
@@ -12,6 +13,9 @@ import (
 )
 
 func init() {
+	// NOTE: Read TTime config
+	ttime.TimeStart()
+
 	// NOTE: Load environment variables
 	if err := environments.LoadEnv(); err != nil {
 		log.Fatal("Error loading .env file", err)
